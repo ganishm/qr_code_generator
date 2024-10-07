@@ -1,0 +1,77 @@
+/* General Modal Styles */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5); /* Dark semi-transparent background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; /* Above other elements */
+  }
+  
+  .edit-form-container {
+    background: #fff; /* White background for the modal */
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+    width: 400px; /* Fixed width for consistency */
+    max-width: 90%; /* Responsive max width */
+  }
+  
+  .edit-form h2 {
+    text-align: center;
+    color: #333; /* Dark gray */
+    margin-bottom: 20px;
+  }
+  
+  .form-group {
+    margin-bottom: 15px;
+  }
+  
+  .form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #333; /* Dark gray */
+  }
+  
+  .form-group input,
+  .form-group select {
+    width: 90%;
+    padding: 10px;
+    border: 1px solid #ccc; /* Light gray border */
+    border-radius: 5px;
+    font-size: 16px;
+    color: #333; /* Dark gray text */
+  }
+  
+  .form-group input:focus,
+  .form-group select:focus {
+    border-color: #007bff; /* Blue border on focus */
+    outline: none;
+  }
+  
+  .form-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+  }
+  
+  .form-actions button {
+    padding: 10px 15px;
+    background: #007bff; /* Blue background */
+    border: none;
+    border-radius: 5px;
+    color: #fff; /* White text */
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  .form-actions button:hover {
+    background: #0056b3; /* Darker blue on hover */
+  }
+  
