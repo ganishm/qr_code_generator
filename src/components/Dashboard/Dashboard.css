@@ -1,73 +1,117 @@
-/* General styling for the dashboard container */
 .dashboard-container {
-    padding: 20px;
-    background-color: #f0f4f8; 
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-  }
-  
-  .row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-    justify-content: center;
-  }
-  
+  width: 1255px;
+  padding: 20px;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  background-color:#f1f1f1;
+  margin-left: 15px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.col {
+  flex: 1 1 23%; 
+  max-width: 23%;
+  display: flex;
+}
+
+.dashboard-card {
+  background: linear-gradient(135deg, #18B2D3, #00D4FF);
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+  padding: 30px;
+  text-align: center;
+  transition: all 0.3s ease;
+  color: #fff;
+  flex: 1; 
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100px;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-8px); 
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.dashboard-card h3 {
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.dashboard-card .count {
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+@media (max-width: 992px) {
   .col {
-    flex: 1 1 23%; 
-    max-width: 23%;
-    display: flex;
+    flex: 1 1 45%; 
+    max-width: 45%;
   }
-  
-  /* card design */
+}
+
+@media (max-width: 768px) {
+  .col {
+    flex: 1 1 100%; 
+    max-width: 100%;
+  }
+
   .dashboard-card {
-    background: linear-gradient(135deg, #18B2D3, #00D4FF);
-    border-radius: 12px;
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
-    padding: 30px;
-    text-align: center;
-    transition: all 0.3s ease;
-    color: #fff;
-    flex: 1; 
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-height: 100px;
+    padding: 20px;
   }
-  
-  .dashboard-card:hover {
-    transform: translateY(-8px); 
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
-  }
-  
 
   .dashboard-card h3 {
-    font-size: 1.4rem;
-    margin-bottom: 10px;
-    font-weight: 600;
+    font-size: 1.2rem;
   }
 
   .dashboard-card .count {
-    font-size: 2.5rem;
-    font-weight: bold;
-    margin-top: 10px;
+    font-size: 2rem;
   }
-  
-  /* Responsive design */
-  @media (max-width: 992px) {
-    .col {
-      flex: 1 1 45%; 
-      max-width: 45%;
-    }
+}
+
+.dashboard-table {
+  width: 1150px;
+  border-collapse: collapse;
+  background-color: white;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: 50px;
+  margin-left: 30px;
+}
+
+.dashboard-table th, .dashboard-table td {
+  padding: 1rem;
+  border-bottom: 1px solid #f0f0f0;
+  text-align: center;
+  font-size: 1rem;
+  color: #333;
+}
+
+.dashboard-table th {
+  background: linear-gradient(135deg, #18b2d3, #2d92d0);
+  color: white;
+  font-weight: normal;
+}
+
+@media (max-width: 768px) {
+  .dashboard-table {
+    font-size: 0.9rem;
   }
-  
-  @media (max-width: 768px) {
-    .col {
-      flex: 1 1 100%; 
-      max-width: 100%;
-    }
+
+  .dashboard-table th, .dashboard-table td {
+    padding: 0.8rem;
   }
-  
+}

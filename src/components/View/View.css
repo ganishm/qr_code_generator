@@ -4,12 +4,12 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(0, 0, 0, 0.8); /* Dark background for contrast */
+  background-color: rgba(0, 0, 0, 0.8);
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 1000; /* High z-index to appear above other elements */
-  animation: fadeIn 0.5s; /* Animation for the overlay */
+  z-index: 1000;
+  animation: fadeIn 0.5s; 
 }
 
 @keyframes fadeIn {
@@ -18,72 +18,72 @@
 }
 
 .modal-content {
-  background: #ffffff; /* Solid background for clarity */
-  border-radius: 10px; /* Rounded corners */
+  background: #ffffff; 
+  border-radius: 10px;
   padding: 20px;
-  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3); /* Soft shadow for depth */
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
   width: 90%;
-  max-width: 400px; /* Max width for larger screens */
-  height: auto; /* Auto height based on content */
-  overflow: hidden; /* Hide overflow */
-  position: relative; /* For positioning the close button */
+  max-width: 400px; 
+  height: auto; 
+  overflow: hidden; 
+  position: relative; 
 }
 
 .modal-title {
-  margin-bottom: 15px; /* Space below the heading */
-  color: #333; /* Dark color for the heading */
-  font-size: 24px; /* Larger font for the title */
-  text-align: center; /* Center the title */
+  margin-bottom: 15px; 
+  color: #333; 
+  font-size: 24px; 
+  text-align: center; 
 }
 
 .qr-code-image {
-  width: 80%; /* Adjust width of the QR code */
-  max-width: 200px; /* Limit maximum size */
-  margin: 15px auto; /* Center the image */
-  border-radius: 10px; /* Rounded corners for the image */
-  transition: transform 0.3s ease; /* Animation effect on hover */
-  display: block; /* Centering the image */
+  width: 80%; 
+  max-width: 200px; 
+  margin: 15px auto; 
+  border-radius: 10px; 
+  transition: transform 0.3s ease; 
+  display: block; 
 }
 
 .qr-code-image:hover {
-  transform: scale(1.05); /* Zoom effect on hover */
+  transform: scale(1.05); 
 }
 
 .info-section {
-  text-align: left; /* Left align for the info section */
-  margin: 15px 0; /* Space around the info section */
+  text-align: left; 
+  margin: 15px 0; 
 }
 
 .info-section p {
-  margin: 8px 0; /* Space between paragraphs */
-  font-size: 14px; /* Set a readable font size */
-  color: #555; /* Slightly lighter color for text */
+  margin: 8px 0; 
+  font-size: 14px; 
+  color: #555; 
 }
 
 .info-section a {
-  color: #18b2d3; /* Link color */
-  text-decoration: none; /* No underline for links */
-  transition: color 0.3s ease; /* Smooth transition for link color */
+  color: #18b2d3; 
+  text-decoration: none; 
+  transition: color 0.3s ease; 
 }
 
 .info-section a:hover {
-  color: #0a7f93; /* Darker shade on hover */
+  color: #0a7f93; 
 }
 
 .close-btn {
-  background-color: #18b2d3; /* Button background color */
-  color: white; /* Text color */
+  background-color: #18b2d3; 
+  color: white; 
   border: none;
-  padding: 10px 15px; /* Padding for the button */
-  border-radius: 5px; /* Rounded corners */
-  cursor: pointer; /* Pointer cursor on hover */
-  transition: background-color 0.3s ease, transform 0.2s ease; /* Smooth transition */
-  margin-top: 15px; /* Space above the button */
-  display: block; /* Center the button */
-  width: 100%; /* Full width for the button */
+  padding: 10px 15px; 
+  border-radius: 5px; 
+  cursor: pointer; 
+  transition: background-color 0.3s ease, transform 0.2s ease; 
+  margin-top: 15px; 
+  display: block; 
+  width: 100%; 
 }
 
 .close-btn:hover {
-  background-color: #2d92d0; /* Darker shade on hover */
-  transform: translateY(-2px); /* Lift effect on hover */
+  background-color: #2d92d0; 
+  transform: translateY(-2px); 
 }

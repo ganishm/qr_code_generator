@@ -1,36 +1,37 @@
 .reports-container {
   padding: 20px;
-  background-color: #ffffff; /* White background */
-  border-radius: 8px; /* Rounded corners */
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+  background-color: #f1f1f1;
 }
 
 h2 {
   margin-bottom: 20px;
 }
 
-.export-button {
-  float: right;
+.export-button,
+.print-button {
   margin-bottom: 20px;
   padding: 10px 15px;
-  background-color: #18B2D3; /* Your preferred color */
+  background-color: #18B2D3;
   color: white;
   border: none;
   border-radius: 5px;
   cursor: pointer;
+  margin-left: 10px;
 }
 
-.export-button:hover {
-  background-color: #148eaf; /* Darker shade on hover */
+.export-button:hover,
+.print-button:hover {
+  background-color: #148eaf;
 }
 
 .reports-table {
-  width: 100%;
+  width: 1216px;
   border-collapse: collapse;
   background-color: white;
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
   border-radius: 8px;
   overflow: hidden;
+  margin-left: 15px;
 }
 
 .reports-table th,
