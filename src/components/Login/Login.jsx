@@ -6,8 +6,9 @@ import './Login.css';
 const Login = () => {
   const [username, setUsername] = useState(localStorage.getItem('username') || '');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
-  const [loading, setLoading] = useState(false); // Add loading state
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -16,7 +17,7 @@ const Login = () => {
 
   const handleLogin = async (e) => {
     e.preventDefault();
-    setLoading(true); // Start loading
+    setLoading(true);
 
     try {
       const response = await axios.post('http://localhost:5000/login', {
@@ -32,7 +33,7 @@ const Login = () => {
       setError('Login failed: ' + (error.response?.data?.message || error.message));
       console.error('Login failed:', error);
     } finally {
-      setLoading(false); // Stop loading
+      setLoading(false);
     }
   };
 
@@ -63,17 +64,24 @@ const Login = () => {
               required
               className="input-field"
             />
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Password"
-              required
-              className="input-field"
-            />
+            <div className="password-container">
+              <input
+                type={showPassword ? 'text' : 'password'}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Password"
+                required
+                className="input-field"
+              />
+              <span 
+                onClick={() => setShowPassword(!showPassword)} 
+                className="toggle-password"
+              >
+                <i className={`fas ${showPassword ? 'fa-eye-slash' : 'fa-eye'}`} />
+              </span>
+            </div>
             <button type="submit" className="login-button">Login</button>
           </form>
-
           {error && <p className="error-message">{error}</p>}
         </div>
       </div>

@@ -1,3 +1,8 @@
+.password-container {
+  position: relative;
+  width: 100%;
+}
+
 .login-container {
   display: flex;
   width: 100vw;
@@ -38,6 +43,10 @@ h2 {
   font-weight: bold;
 }
 
+.fa, .fas{
+  margin-bottom:15px;
+}
+
 .login-desc {
   font-size: 14px;
   color: #666;
@@ -55,6 +64,17 @@ h2 {
   outline: none;
   background-color: #f5f5f5;
   transition: background 0.3s ease;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #666;
+  font-size: 1.2rem;
+  transition: color 0.3s ease;
 }
 
 .input-field:focus {

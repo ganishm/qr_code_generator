@@ -59,7 +59,7 @@ const Header = () => {
             style={{ cursor: 'pointer' }}
           >
             <img
-              src="https://media.geeksforgeeks.org/wp-content/uploads/20221210180014/profile-removebg-preview.png"
+              src="./images/profile.jpg"
               className="dpicn"
               alt="dp"
             />

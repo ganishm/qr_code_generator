@@ -179,7 +179,7 @@ header {
 }
 
 .closed .nav-option {
-  padding: 15px; /* Center-aligns icons when closed */
+  padding: 15px;
 }
 .nav-option:hover {
   border-left: 4px solid var(--border-color);
