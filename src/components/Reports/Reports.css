@@ -1,6 +1,5 @@
 .reports-container {
   padding: 20px;
-  background-color: #f1f1f1;
 }
 
 h2 {
@@ -74,4 +73,32 @@ h2 {
 .page-btn:hover {
   background: #18b2d3;
   color: white;
+}
+
+@media print {
+
+  .navbar, .header, .export-button, .print-button, .pagination {
+    display: none;
+  }
+
+  #printableTable {
+    visibility: visible;
+    position: static;
+    width: 100%;
+    font-size: 12px;
+  }
+
+  #printableTable th, #printableTable td {
+    word-wrap: break-word;
+    white-space: normal;
+    width: auto;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  #printableTable, #printableTable * {
+    visibility: visible;
+  }
 }

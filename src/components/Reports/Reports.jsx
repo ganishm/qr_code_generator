@@ -1,17 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import './Reports.css';
-import Edit from "../Edit/Edit.jsx"; 
+import * as XLSX from 'xlsx';
 import Header from '../Header/Header';
 import Navbar from '../Header/Navbar';
-import * as XLSX from 'xlsx';
 
 const Reports = () => {
   const [qrCodes, setQrCodes] = useState([]); 
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 10;
+  const [itemsPerPage, setItemsPerPage] = useState(10);
   const [filter, setFilter] = useState('All'); 
-  const [editingQR, setEditingQR] = useState(null); 
-  const totalPages = Math.ceil(qrCodes.length / itemsPerPage);
+  
   const indexOfLastItem = currentPage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
   const currentItems = qrCodes.slice(indexOfFirstItem, indexOfLastItem).filter(qr => {
@@ -20,30 +18,22 @@ const Reports = () => {
     return true; 
   });
 
-  useEffect (()=> {
+  useEffect (() => {
     const fetchQrCodes = async () => {
-    try {
-      const response = await fetch('http://localhost:5000/get-qr');
-      const data = await response.json();
-      if (response.ok) {
-        setQrCodes(data);
-      } else {
-        console.error('Error fetching QR codes:', data.message);
+      try {
+        const response = await fetch('http://localhost:5000/get-qr');
+        const data = await response.json();
+        if (response.ok) {
+          setQrCodes(data);
+        } else {
+          console.error('Error fetching QR codes:', data.message);
+        }
+      } catch (error) {
+        console.error('Error fetching QR codes:', error);
       }
-    } catch (error) {
-      console.error('Error fetching QR codes:', error);
-    }
-  };
-
-  fetchQrCodes();
-}, []);
-
-  const handleSaveEdit = (updatedQR) => {
-    setQrCodes((prevCodes) =>
-      prevCodes.map((qr) => (qr.uniqueCode === updatedQR.uniqueCode ? updatedQR : qr))
-    );
-    setEditingQR(null);
-  };
+    };
+    fetchQrCodes();
+  }, []);
 
   const exportToExcel = () => {
     const ws = XLSX.utils.json_to_sheet(qrCodes.map(qr => ({
@@ -60,13 +50,19 @@ const Reports = () => {
   };
 
   const handlePrint = () => {
-    const printContents = document.getElementById('printableTable').innerHTML;
-    const originalContents = document.body.innerHTML;
+    const allQrCodes = qrCodes.slice();
+    const originalCurrentPage = currentPage;
+    const originalItemsPerPage = itemsPerPage;
 
-    document.body.innerHTML = printContents;
-    window.print();
-    document.body.innerHTML = originalContents;
-    window.location.reload();
+    setCurrentPage(1);
+    setItemsPerPage(qrCodes.length);
+
+    setTimeout(() => {
+      window.print();
+
+      setCurrentPage(originalCurrentPage);
+      setItemsPerPage(10);
+    }, 1000);
   };
 
   return (
@@ -109,24 +105,6 @@ const Reports = () => {
               </tbody>
             </table>
           </div>
-          <div className="pagination">
-            {Array.from({ length: totalPages }, (_, i) => (
-              <button
-                key={i}
-                className={`page-btn ${currentPage === i + 1 ? 'active' : ''}`}
-                onClick={() => setCurrentPage(i + 1)}
-              >
-                {i + 1}
-              </button>
-            ))}
-          </div>
-          {editingQR && (
-            <Edit 
-              qr={editingQR} 
-              onSubmit={handleSaveEdit}
-              onClose={() => setEditingQR(null)} 
-            />
-          )}
         </div>
       </div>
     </div>
